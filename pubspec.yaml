@@ -35,6 +35,35 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  # an dio client generator using source_gen and inspired by Chopper and Retrofit.
+  retrofit: ^4.10.0
+  # state management.
+  flutter_bloc: ^9.1.2
+  # code generator (mainly used with cubit & retrofit).
+  freezed: ^4.0.3
+  # annotations for the freezed code-generator. This package does nothing without freezed too.
+  freezed_annotation: ^3.1.0
+  # for dependency injection .
+  get_it: ^9.3.0
+  # networking
+  # A powerful HTTP networking package, supports Interceptors, Aborting and canceling a request, Custom adapters, Transformers, etc.
+  dio: ^5.11.1
+  # Pretty Dio logger is a Dio interceptor that logs network calls in a pretty, easy to read format.
+  pretty_dio_logger: ^1.4.0
+  # retrofit generator is an dio client generator using source_gen and inspired by Chopper and Retrofit.
+  retrofit_generator: ^10.3.3
+  # Classes and helper functions that support JSON code generation via the `json_serializable` package
+  json_annotation: ^4.12.0
+  # An SVG rendering and widget library for Flutter, which allows painting and displaying Scalable Vector Graphics
+  flutter_svg: ^2.5.1
+  # A flutter plugin for adapting screen and font size.Guaranteed to look good on different models
+  flutter_screenutil: ^5.9.3
+  # localization.
+  intl: ^0.20.3
+  easy_localization: ^3.0.8
+  # for splash screen.
+  flutter_native_splash: ^2.4.7
+
 
 dev_dependencies:
   flutter_test:
@@ -46,6 +75,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  # Automatically generate code for converting to and from JSON by annotating Dart classes.
+  json_serializable: ^6.15.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
