@@ -10,10 +10,10 @@ The project follows a clean, feature-first and modular architecture:
 lib/
 ├── core/
 │   ├── di/              # Dependency Injection (GetIt)
-│   ├── helpers/         # Helper utilities & constants (e.g. Navigation extensions)
+│   ├── helpers/         # Helper utilities & constants (Navigation extensions)
 │   ├── networking/      # API networking configuration (Dio & Retrofit)
 │   ├── routing/         # App routing (AppRouter, RouteNames)
-│   ├── theming/         # App styling (AppColors, AppSpacing)
+│   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
 │   └── widgets/         # Reusable shared global widgets
 └── features/            # Feature modules
     ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName)
@@ -33,8 +33,8 @@ lib/
 
 ## 📸 Latest Updates & Screenshots
 
-### Update: Onboarding & Routing Foundation
+### Update: Onboarding UI Refinements & Layout Adjustments
 * **Date:** Current Progress
-* **Description:** Configured `ScreenUtilInit`, `AppRouter` with `RouteNames`, context navigation extensions, centralized theming (`AppColors`, `AppSpacing`), and implemented the Onboarding screen featuring the app logo and title.
+* **Description:** Refined `OnBoardingScreen` with vertical scrolling support, precise spacing (`100` vertical spacing), background logo SVG integration alongside `AppLogoAndName`, centralized theming (`TextStyles`, `TextWeights`, `AppColors`, `AppSpacing`), and routing setup (`AppRouter`, `RouteNames`).
 
 ![Screen 1](screenshots/screen1.png)

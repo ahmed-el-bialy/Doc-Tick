@@ -1,4 +1,5 @@
 import 'package:doc_tick/core/theming/app_spacing.dart';
+import 'package:doc_tick/core/theming/text_styles.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,11 +15,7 @@ class AppLogoAndName extends StatelessWidget {
         AppSpacing.horizontalSpacing(4),
         Text(
           "Doc-tick",
-          style: TextStyle(
-            fontSize: 30,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
+          style: TextStyles.font24BlackBold
         ),
       ],
     );

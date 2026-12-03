@@ -1,5 +1,6 @@
 import 'package:doc_tick/core/theming/app_spacing.dart';
 import 'package:doc_tick/features/onboarding/ui/widgets/app_logo_and_name.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnBoardingScreen extends StatelessWidget {
@@ -10,12 +11,17 @@ class OnBoardingScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
           child: Padding(
             padding: AppSpacing.edgeOnly(top: 30, bottom: 20),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 AppLogoAndName(),
+                AppSpacing.verticalSpacing(100),
+                SvgPicture.asset(
+                  "assets/svgs/background_logo.svg",
+                ),
               ],
             ),
           ),
