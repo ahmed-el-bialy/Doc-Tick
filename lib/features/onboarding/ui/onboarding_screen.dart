@@ -1,3 +1,5 @@
+import 'package:doc_tick/core/theming/app_spacing.dart';
+import 'package:doc_tick/features/onboarding/ui/widgets/app_logo_and_name.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnBoardingScreen extends StatelessWidget {
@@ -5,6 +7,20 @@ class OnBoardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text("OnBoarding Screen")));
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: AppSpacing.edgeOnly(top: 30, bottom: 20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                AppLogoAndName(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

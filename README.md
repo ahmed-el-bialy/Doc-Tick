@@ -10,16 +10,15 @@ The project follows a clean, feature-first and modular architecture:
 lib/
 ├── core/
 │   ├── di/              # Dependency Injection (GetIt)
-│   ├── helpers/         # Helper utilities & constants
+│   ├── helpers/         # Helper utilities & constants (e.g. Navigation extensions)
 │   ├── networking/      # API networking configuration (Dio & Retrofit)
-│   ├── routing/         # App routing (AppRouter, RouteNames, etc.)
-│   ├── theming/         # App styling (Colors, TextStyles, TextWeights, Spacing)
+│   ├── routing/         # App routing (AppRouter, RouteNames)
+│   ├── theming/         # App styling (AppColors, AppSpacing)
 │   └── widgets/         # Reusable shared global widgets
-└── features/            # Feature modules (e.g., home)
-    └── home/
-        ├── data/        # Models & repositories for home feature
-        ├── logic/       # State management / BLoC / Cubit
-        └── ui/          # UI screens & feature widgets
+└── features/            # Feature modules
+    ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName)
+    ├── login/           # Login screen feature
+    └── home/            # Home feature module
 ```
 
 ## 🛠️ Tech Stack & Dependencies
@@ -34,8 +33,8 @@ lib/
 
 ## 📸 Latest Updates & Screenshots
 
-### Update: Architecture Setup & Home Feature Foundation
-* **Date:** Recent Update
-* **Description:** Initialized core architecture (Routing, Theming, Networking, DI) and structured the Home feature module.
+### Update: Onboarding & Routing Foundation
+* **Date:** Current Progress
+* **Description:** Configured `ScreenUtilInit`, `AppRouter` with `RouteNames`, context navigation extensions, centralized theming (`AppColors`, `AppSpacing`), and implemented the Onboarding screen featuring the app logo and title.
 
 ![Screen 1](screenshots/screen1.png)
