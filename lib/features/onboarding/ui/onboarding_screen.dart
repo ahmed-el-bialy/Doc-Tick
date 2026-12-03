@@ -1,6 +1,6 @@
 import 'package:doc_tick/core/theming/app_spacing.dart';
 import 'package:doc_tick/features/onboarding/ui/widgets/app_logo_and_name.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:doc_tick/features/onboarding/ui/widgets/doctor_image_and_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnBoardingScreen extends StatelessWidget {
@@ -18,10 +18,8 @@ class OnBoardingScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 AppLogoAndName(),
-                AppSpacing.verticalSpacing(100),
-                SvgPicture.asset(
-                  "assets/svgs/background_logo.svg",
-                ),
+                AppSpacing.verticalSpacing(30),
+               DoctorImageAndText(),
               ],
             ),
           ),

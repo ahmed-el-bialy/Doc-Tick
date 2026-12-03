@@ -16,7 +16,7 @@ lib/
 │   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
 │   └── widgets/         # Reusable shared global widgets
 └── features/            # Feature modules
-    ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName)
+    ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName, DoctorImageAndText)
     ├── login/           # Login screen feature
     └── home/            # Home feature module
 ```
@@ -33,8 +33,8 @@ lib/
 
 ## 📸 Latest Updates & Screenshots
 
-### Update: Onboarding UI Refinements & Layout Adjustments
+### Update: Doctor Image & Text Widget in Onboarding
 * **Date:** Current Progress
-* **Description:** Refined `OnBoardingScreen` with vertical scrolling support, precise spacing (`100` vertical spacing), background logo SVG integration alongside `AppLogoAndName`, centralized theming (`TextStyles`, `TextWeights`, `AppColors`, `AppSpacing`), and routing setup (`AppRouter`, `RouteNames`).
+* **Description:** Implemented `DoctorImageAndText` widget in Onboarding featuring a background SVG logo, doctor image with white gradient overlay, and "Best Doctor Appointment App" title styled with `font35MainBlueBold`.
 
 ![Screen 1](screenshots/screen1.png)

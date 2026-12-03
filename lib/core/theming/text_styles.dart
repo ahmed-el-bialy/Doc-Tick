@@ -15,4 +15,10 @@ class TextStyles {
     fontWeight: TextWeights.regular,
     color: AppColors.grey,
   );
+
+  static TextStyle font35MainBlueBold = TextStyle(
+    fontSize: 35.sp,
+    fontWeight: TextWeights.bold,
+    color: AppColors.mainBlue,
+  );
 }
