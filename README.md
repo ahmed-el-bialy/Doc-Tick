@@ -14,9 +14,9 @@ lib/
 │   ├── networking/      # API networking configuration (Dio & Retrofit)
 │   ├── routing/         # App routing (AppRouter, RouteNames)
 │   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
-│   └── widgets/         # Reusable shared global widgets
+│   └── widgets/         # Reusable widgets (AppTextButton)
 └── features/            # Feature modules
-    ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName, DoctorImageAndText)
+    ├── onboarding/      # Onboarding screen, logo, doctor image & text
     ├── login/           # Login screen feature
     └── home/            # Home feature module
 ```
@@ -33,8 +33,8 @@ lib/
 
 ## 📸 Latest Updates & Screenshots
 
-### Update: Doctor Image & Text Widget in Onboarding
+### Update: Complete Onboarding Screen & Reusable Widgets
 * **Date:** Current Progress
-* **Description:** Implemented `DoctorImageAndText` widget in Onboarding featuring a background SVG logo, doctor image with white gradient overlay, and "Best Doctor Appointment App" title styled with `font35MainBlueBold`.
+* **Description:** Added reusable `AppTextButton` widget, expanded `AppColors` and `TextStyles`, completed the Onboarding screen layout with descriptive text and "Get Started" button navigating to the Login screen via navigation extensions.
 
 ![Screen 1](screenshots/screen1.png)

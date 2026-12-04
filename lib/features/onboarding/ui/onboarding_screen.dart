@@ -34,7 +34,7 @@ class OnBoardingScreen extends StatelessWidget {
                   ),
                 ),
 
-                AppSpacing.verticalSpacing(40),
+                AppSpacing.verticalSpacing(30),
 
                 Padding(
                   padding: AppSpacing.edgeSymmetric(horizontal: 20),

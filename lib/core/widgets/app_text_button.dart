@@ -47,7 +47,7 @@ class AppTextButton extends StatelessWidget {
           backgroundColor ?? AppColors.mainBlue,
         ),
         fixedSize: WidgetStateProperty.all(
-          Size(buttonWidth?.w ?? double.maxFinite, buttonHeight?.h ?? 52.h),
+          Size(buttonWidth?.w ?? double.infinity, buttonHeight?.h ?? 52.h),
         ),
       ),
       onPressed: onPressed,
