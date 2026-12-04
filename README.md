@@ -10,16 +10,15 @@ The project follows a clean, feature-first and modular architecture:
 lib/
 ├── core/
 │   ├── di/              # Dependency Injection (GetIt)
-│   ├── helpers/         # Helper utilities & constants
+│   ├── helpers/         # Helper utilities & constants (Navigation extensions)
 │   ├── networking/      # API networking configuration (Dio & Retrofit)
-│   ├── routing/         # App routing (AppRouter, RouteNames, etc.)
-│   ├── theming/         # App styling (Colors, TextStyles, TextWeights, Spacing)
-│   └── widgets/         # Reusable shared global widgets
-└── features/            # Feature modules (e.g., home)
-    └── home/
-        ├── data/        # Models & repositories for home feature
-        ├── logic/       # State management / BLoC / Cubit
-        └── ui/          # UI screens & feature widgets
+│   ├── routing/         # App routing (AppRouter, RouteNames)
+│   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
+│   └── widgets/         # Reusable widgets (AppTextButton)
+└── features/            # Feature modules
+    ├── onboarding/      # Onboarding screen, logo, doctor image & text
+    ├── login/           # Login screen feature
+    └── home/            # Home feature module
 ```
 
 ## 🛠️ Tech Stack & Dependencies
@@ -34,8 +33,8 @@ lib/
 
 ## 📸 Latest Updates & Screenshots
 
-### Update: Architecture Setup & Home Feature Foundation
-* **Date:** Recent Update
-* **Description:** Initialized core architecture (Routing, Theming, Networking, DI) and structured the Home feature module.
+### Update: Complete Onboarding Screen & Reusable Widgets
+* **Date:** Current Progress
+* **Description:** Added reusable `AppTextButton` widget, expanded `AppColors` and `TextStyles`, completed the Onboarding screen layout with descriptive text and "Get Started" button navigating to the Login screen via navigation extensions.
 
 ![Screen 1](screenshots/screen1.png)
