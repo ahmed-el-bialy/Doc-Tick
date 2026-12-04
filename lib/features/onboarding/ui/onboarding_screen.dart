@@ -1,4 +1,5 @@
 import 'package:doc_tick/core/theming/app_spacing.dart';
+import 'package:doc_tick/core/theming/text_styles.dart';
 import 'package:doc_tick/features/onboarding/ui/widgets/app_logo_and_name.dart';
 import 'package:doc_tick/features/onboarding/ui/widgets/doctor_image_and_text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +20,16 @@ class OnBoardingScreen extends StatelessWidget {
               children: [
                 AppLogoAndName(),
                 AppSpacing.verticalSpacing(30),
-               DoctorImageAndText(),
+                DoctorImageAndText(),
+                AppSpacing.verticalSpacing(10),
+                Padding(
+                  padding: AppSpacing.edgeSymmetric(horizontal: 11),
+                  child: Text(
+                    "Manage and schedule all of your medical appointments easily with Doc-Tick to get a new experience.",
+                    style: TextStyles.font13BlackRegular,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ],
             ),
           ),
