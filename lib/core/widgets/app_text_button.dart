@@ -53,7 +53,7 @@ class AppTextButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         buttonText,
-        style: textStyle ?? TextStyles.font16White600Weight,
+        style: textStyle ?? TextStyles.font16WhiteSemiBold,
       ),
     );
   }
