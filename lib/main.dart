@@ -8,6 +8,7 @@ void main() {
   runApp(DocTick(appRouter: AppRouter()));
 }
 
+
 class DocTick extends StatelessWidget {
   final AppRouter appRouter;
 
@@ -19,16 +20,14 @@ class DocTick extends StatelessWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-
       builder: (_, child) {
         return MaterialApp(
           title: 'Doc-Tick',
           theme: ThemeData(
-           primaryColor: AppColors.mainBlue,
+            primaryColor: AppColors.mainBlue,
             scaffoldBackgroundColor: Colors.white,
             useMaterial3: true,
           ),
-          home: child,
           debugShowCheckedModeBanner: false,
           initialRoute: RouteNames.onBoardingScreen,
           onGenerateRoute: appRouter.generateRoute,

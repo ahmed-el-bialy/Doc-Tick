@@ -16,7 +16,7 @@ lib/
 │   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
 │   └── widgets/         # Reusable widgets (AppTextButton)
 └── features/            # Feature modules
-    ├── onboarding/      # Onboarding screen, logo, doctor image & text
+    ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName, DoctorImageAndText)
     ├── login/           # Login screen feature
     └── home/            # Home feature module
 ```
@@ -29,12 +29,15 @@ lib/
 - **Data Models & Immutability:** `freezed`, `json_serializable`
 - **Responsive UI:** `flutter_screenutil`, `flutter_svg`
 - **Localization:** `easy_localization`, `intl`
-- **Splash Screen:** `flutter_native_splash`
+- **Native Splash:** `flutter_native_splash`
 
-## 📸 Latest Updates & Screenshots
+## 📸 Screenshots & App Flow
 
-### Update: Complete Onboarding Screen & Reusable Widgets
-* **Date:** Current Progress
-* **Description:** Added reusable `AppTextButton` widget, expanded `AppColors` and `TextStyles`, completed the Onboarding screen layout with descriptive text and "Get Started" button navigating to the Login screen via navigation extensions.
+| Screen 1 | Screen 2 |
+| :---: | :---: |
+| <img src="screenshots/screen1.png" width="280" alt="Screen 1"/> | <img src="screenshots/screen2.png" width="280" alt="Screen 2"/> |
 
-![Screen 1](screenshots/screen1.png)
+### 🚀 Key Features & Highlights:
+* **Native Launch Splash Screen:** Configured using `flutter_native_splash` (`flutter_native_splash.yaml`) supporting Android 12+ and iOS native splash screens.
+* **Onboarding Screen:** Interactive onboarding flow featuring `AppLogoAndName`, `DoctorImageAndText` with white gradient overlay, descriptive summary text, and primary `AppTextButton` navigating to `loginScreen`.
+* **Centralized Routing & Theming:** Declarative routing via `AppRouter` & `RouteNames`, context navigation helpers, and unified design tokens (`AppColors`, `AppSpacing`, `TextStyles`, `TextWeights`).
