@@ -61,8 +61,6 @@ dependencies:
   # localization.
   intl: ^0.20.3
   easy_localization: ^3.0.8
-  # for splash screen.
-  flutter_native_splash: ^2.4.8
 
 
 dev_dependencies:
