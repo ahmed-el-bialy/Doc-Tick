@@ -29,7 +29,7 @@ class DocTick extends StatelessWidget {
             useMaterial3: true,
           ),
           debugShowCheckedModeBanner: false,
-          initialRoute: RouteNames.splashScreen,
+          initialRoute: RouteNames.onBoardingScreen,
           onGenerateRoute: appRouter.generateRoute,
         );
       },
