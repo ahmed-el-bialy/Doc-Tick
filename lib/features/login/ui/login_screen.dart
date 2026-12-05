@@ -17,30 +17,43 @@ class LoginScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              AppSpacing.verticalSpacing(25),
               Text(
                 "Welcome Back",
                 style: TextStyles.font35MainBlueBold.copyWith(fontSize: 30.sp),
                 textAlign: TextAlign.start,
               ),
-              AppSpacing.verticalSpacing(8),
+              AppSpacing.verticalSpacing(10),
               Text(
                 "We're excited to have you back, can't wait to see what you've been up to since you last logged in.",
                 style: TextStyles.font15GreyRegular.copyWith(fontSize: 16.sp),
                 textAlign: TextAlign.start,
               ),
 
-              AppSpacing.verticalSpacing(30),
+              AppSpacing.verticalSpacing(45),
 
               AppTextFormField(hintText: "Email Address"),
 
               AppSpacing.verticalSpacing(30),
 
-              AppTextFormField(hintText: "Password"),
+              AppTextFormField(
+                hintText: "Password",
+                isObscureText: true,
+                suffixIcon: IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.visibility_off_outlined),
+                ),
+              ),
 
-              AppSpacing.verticalSpacing(30),
+              AppSpacing.verticalSpacing(45),
 
               Center(
-                child: AppTextButton(buttonText: "Login", onPressed: () {}),
+                child: AppTextButton(
+                  buttonText: "Login",
+                  buttonWidth: 327.w,
+                  borderRadius: 16.r,
+                  onPressed: () {},
+                ),
               ),
             ],
           ),
