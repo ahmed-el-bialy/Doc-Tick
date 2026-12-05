@@ -14,10 +14,10 @@ lib/
 │   ├── networking/      # API networking configuration (Dio & Retrofit)
 │   ├── routing/         # App routing (AppRouter, RouteNames)
 │   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
-│   └── widgets/         # Reusable widgets (AppTextButton)
+│   └── widgets/         # Reusable widgets (AppTextButton, AppTextFormField)
 └── features/            # Feature modules
     ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName, DoctorImageAndText)
-    ├── login/           # Login screen feature
+    ├── login/           # Login screen feature & UI
     └── home/            # Home feature module
 ```
 
@@ -33,11 +33,13 @@ lib/
 
 ## 📸 Screenshots & App Flow
 
-| Screen 1 | Screen 2 |
-| :---: | :---: |
-| <img src="screenshots/screen1.png" width="280" alt="Screen 1"/> | <img src="screenshots/screen2.png" width="280" alt="Screen 2"/> |
+| Screen 1: Splash | Screen 2: Onboarding | Screen 3: Login |
+| :---: | :---: | :---: |
+| <img src="screenshots/screen1.png" width="220" alt="Screen 1 - Native Splash"/> | <img src="screenshots/screen2.png" width="220" alt="Screen 2 - Onboarding"/> | <img src="screenshots/screen3.png" width="220" alt="Screen 3 - Login"/> |
 
-### 🚀 Key Features & Highlights:
-* **Native Launch Splash Screen:** Configured using `flutter_native_splash` (`flutter_native_splash.yaml`) supporting Android 12+ and iOS native splash screens.
-* **Onboarding Screen:** Interactive onboarding flow featuring `AppLogoAndName`, `DoctorImageAndText` with white gradient overlay, descriptive summary text, and primary `AppTextButton` navigating to `loginScreen`.
-* **Centralized Routing & Theming:** Declarative routing via `AppRouter` & `RouteNames`, context navigation helpers, and unified design tokens (`AppColors`, `AppSpacing`, `TextStyles`, `TextWeights`).
+### 🚀 Key Features & Progress Updates:
+* **Native Launch Splash Screen:** Configured native launch screens using `flutter_native_splash` (`flutter_native_splash.yaml`) for Android 12+ and iOS.
+* **Onboarding Feature:** Interactive onboarding flow featuring `AppLogoAndName`, `DoctorImageAndText` with white gradient overlay, descriptive summary text, and primary `AppTextButton` navigating to the Login screen.
+* **Login Feature & UI Components:** Built the `LoginScreen` layout with welcome header, subtitle, email & password input fields using the custom `AppTextFormField`, and "Login" action button.
+* **Reusable Core UI Components:** Created `AppTextFormField` (supporting validation, controllers, custom borders & obscure text) and `AppTextButton`.
+* **Centralized Routing & Refactored Theming:** Clean typography tokens in `TextStyles`, comprehensive color palette in `AppColors`, and navigation helpers via context extensions.
