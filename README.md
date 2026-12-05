@@ -40,6 +40,6 @@ lib/
 ### 🚀 Key Features & Progress Updates:
 * **Native Launch Splash Screen:** Configured native launch screens using `flutter_native_splash` (`flutter_native_splash.yaml`) for Android 12+ and iOS.
 * **Onboarding Feature:** Interactive onboarding flow featuring `AppLogoAndName`, `DoctorImageAndText` with white gradient overlay, descriptive summary text, and primary `AppTextButton` navigating to the Login screen.
-* **Login Feature & UI Components:** Built the `LoginScreen` layout with welcome header, subtitle, email & password input fields using the custom `AppTextFormField`, and "Login" action button.
-* **Reusable Core UI Components:** Created `AppTextFormField` (supporting validation, controllers, custom borders & obscure text) and `AppTextButton`.
+* **Login Feature & UI Components:** Built the `LoginScreen` layout with welcome header, subtitle, email input field, password field with `isObscureText` and visibility suffix icon (`IconButton`), and styled `AppTextButton` (`width: 327.w`, `borderRadius: 16.r`).
+* **Reusable Core UI Components:** Created `AppTextFormField` (supporting validation, controllers, custom borders, suffix icons & obscure text) and `AppTextButton`.
 * **Centralized Routing & Refactored Theming:** Clean typography tokens in `TextStyles`, comprehensive color palette in `AppColors`, and navigation helpers via context extensions.
