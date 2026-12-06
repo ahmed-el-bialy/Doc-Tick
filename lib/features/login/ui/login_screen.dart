@@ -1,12 +1,21 @@
+import 'package:doc_tick/core/theming/app_colors.dart';
 import 'package:doc_tick/core/theming/app_spacing.dart';
 import 'package:doc_tick/core/theming/text_styles.dart';
 import 'package:doc_tick/core/widgets/app_text_button.dart';
 import 'package:doc_tick/core/widgets/app_text_form_field.dart';
+import 'package:doc_tick/features/login/ui/widgets/social_auth_raw.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  bool secure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -38,11 +47,23 @@ class LoginScreen extends StatelessWidget {
 
               AppTextFormField(
                 hintText: "Password",
-                isObscureText: true,
                 suffixIcon: IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.visibility_off_outlined),
+                  padding: AppSpacing.edgeSymmetric(horizontal: 10),
+                  onPressed: () {
+                    secure = !secure;
+                    setState(() {
+                      secure;
+                    });
+                  },
+                  icon: Icon(
+                    secure == true
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    size: 22.sp,
+                  ),
                 ),
+
+                isObscureText: secure,
               ),
 
               AppSpacing.verticalSpacing(45),
@@ -55,6 +76,41 @@ class LoginScreen extends StatelessWidget {
                   onPressed: () {},
                 ),
               ),
+              AppSpacing.verticalSpacing(45),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Expanded(
+                    child: Divider(
+                      thickness: 1,
+                      endIndent: 0,
+
+                      color: AppColors.darkGrey,
+                    ),
+                  ),
+                  Padding(
+                    padding: AppSpacing.edgeSymmetric(horizontal: 8.0),
+                    child: Text(
+                      "Or Login with",
+                      style: TextStyles.font14DarkGreyRegular,
+                    ),
+                  ),
+                  Expanded(
+                    child: Divider(
+                      thickness: 1,
+
+                      indent: 0,
+                      color: AppColors.darkGrey,
+                    ),
+                  ),
+                ],
+              ),
+
+              AppSpacing.verticalSpacing(30),
+
+              SocialAuthRow(),
             ],
           ),
         ),
