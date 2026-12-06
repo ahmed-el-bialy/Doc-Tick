@@ -1,6 +1,6 @@
 # Doc Tick - Doctor & Clinic Appointment Booking App
 
-A modern Flutter application designed for booking appointments with doctors and clinics easily and efficiently.
+A modern, scalable Flutter application designed for booking appointments with doctors and clinics easily and efficiently.
 
 ## 📁 Project Architecture & Structure
 
@@ -10,15 +10,15 @@ The project follows a clean, feature-first and modular architecture:
 lib/
 ├── core/
 │   ├── di/              # Dependency Injection (GetIt)
-│   ├── helpers/         # Helper utilities & constants (Navigation extensions)
+│   ├── helpers/         # Helper utilities & extensions (Navigation extensions)
 │   ├── networking/      # API networking configuration (Dio & Retrofit)
 │   ├── routing/         # App routing (AppRouter, RouteNames)
 │   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
-│   └── widgets/         # Reusable widgets (AppTextButton, AppTextFormField)
+│   └── widgets/         # Reusable core widgets (AppTextButton, AppTextFormField)
 └── features/            # Feature modules
-    ├── onboarding/      # Onboarding screen & widgets (AppLogoAndName, DoctorImageAndText)
-    ├── login/           # Login screen feature & UI
-    └── home/            # Home feature module
+    ├── onboarding/      # Onboarding flow (AppLogoAndName, DoctorImageAndText)
+    ├── login/           # Login screen & widgets (SocialAuthRow, stateful password visibility)
+    └── home/            # Home feature module (Data, Logic, UI)
 ```
 
 ## 🛠️ Tech Stack & Dependencies
@@ -29,7 +29,17 @@ lib/
 - **Data Models & Immutability:** `freezed`, `json_serializable`
 - **Responsive UI:** `flutter_screenutil`, `flutter_svg`
 - **Localization:** `easy_localization`, `intl`
-- **Native Splash:** `flutter_native_splash`
+- **Native Launch Splash:** `flutter_native_splash`
+
+## 🎨 Assets Overview
+
+- **SVG Vector Assets (`assets/svgs/`):**
+  - `logo.svg` (App Logo)
+  - `background_logo.svg` (Onboarding Background Watermark)
+- **Image Assets (`assets/images/`):**
+  - `app_icon.png` (App Icon & Splash)
+  - `doctor_image.png` (Doctor Onboarding Banner)
+  - `google_logo.png`, `facebook_logo.png`, `apple_logo.png` (Social Authentication Logos)
 
 ## 📸 Screenshots & App Flow
 
@@ -37,9 +47,25 @@ lib/
 | :---: | :---: | :---: |
 | <img src="screenshots/screen1.png" width="220" alt="Screen 1 - Native Splash"/> | <img src="screenshots/screen2.png" width="220" alt="Screen 2 - Onboarding"/> | <img src="screenshots/screen3.png" width="220" alt="Screen 3 - Login"/> |
 
-### 🚀 Key Features & Progress Updates:
-* **Native Launch Splash Screen:** Configured native launch screens using `flutter_native_splash` (`flutter_native_splash.yaml`) for Android 12+ and iOS.
-* **Onboarding Feature:** Interactive onboarding flow featuring `AppLogoAndName`, `DoctorImageAndText` with white gradient overlay, descriptive summary text, and primary `AppTextButton` navigating to the Login screen.
-* **Login Feature & UI Components:** Built the `LoginScreen` layout with welcome header, subtitle, email input field, password field with `isObscureText` and visibility suffix icon (`IconButton`), and styled `AppTextButton` (`width: 327.w`, `borderRadius: 16.r`).
-* **Reusable Core UI Components:** Created `AppTextFormField` (supporting validation, controllers, custom borders, suffix icons & obscure text) and `AppTextButton`.
-* **Centralized Routing & Refactored Theming:** Clean typography tokens in `TextStyles`, comprehensive color palette in `AppColors`, and navigation helpers via context extensions.
+### 🚀 Detailed Feature Summary:
+
+1. **Native Launch Splash Screen:**
+   - Integrated native splash launch screen using `flutter_native_splash` (`flutter_native_splash.yaml`) supporting Android 12+ and iOS.
+   - Smooth transition directly to the Onboarding initial route.
+
+2. **Onboarding Screen:**
+   - Brand logo header (`AppLogoAndName`).
+   - Doctor image banner (`DoctorImageAndText`) featuring background logo watermark and white gradient overlay (`foregroundDecoration`).
+   - Descriptive summary text and primary `AppTextButton` navigating seamlessly to the Login screen via `context.pushNamed(RouteNames.loginScreen)`.
+
+3. **Login Screen & Social Authentication:**
+   - Welcome header and subtitle.
+   - Interactive `AppTextFormField` for Email Address and Password with a stateful visibility toggle (`secure` state switching between `visibility_outlined` and `visibility_off_outlined`).
+   - Primary `AppTextButton` for login.
+   - "Or Login with" divider section.
+   - Social Authentication row (`SocialAuthRow`) with circular Google, Facebook, and Apple login buttons.
+
+4. **Core UI System & Theming:**
+   - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, and validation.
+   - **`AppTextButton`**: Custom primary button with configurable width, height, border radius, and text styles.
+   - **Design Tokens**: `AppColors` (static const color palette), `TextStyles` (standardized typography getters), and `AppSpacing` (ScreenUtil responsive spacing utilities).
