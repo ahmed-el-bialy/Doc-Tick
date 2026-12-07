@@ -65,8 +65,18 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 isObscureText: secure,
               ),
+              AppSpacing.verticalSpacing(15),
 
-              AppSpacing.verticalSpacing(45),
+              Row(
+                children: [
+                  Spacer(),
+                  Text(
+                    "Forget password?",
+                    style: TextStyles.font13MainBlueRegular,
+                  ),
+                ],
+              ),
+              AppSpacing.verticalSpacing(30),
 
               Center(
                 child: AppTextButton(
@@ -111,6 +121,49 @@ class _LoginScreenState extends State<LoginScreen> {
               AppSpacing.verticalSpacing(30),
 
               SocialAuthRow(),
+              AppSpacing.verticalSpacing(30),
+              Center(
+                child: RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                    style: TextStyles.font13LightGreyRegular,
+                    children: [
+                      TextSpan(text: "By logging, you agree to our "),
+                      TextSpan(
+                        text: "Terms & Conditions",
+                        style: TextStyles.font13BlackRegular.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(text: " and"),
+                      TextSpan(
+                        text: " PrivacyPolicy.",
+                        style: TextStyles.font13BlackRegular.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              AppSpacing.verticalSpacing(20),
+              Center(
+                child: RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Don't have an account? ",
+                        style: TextStyles.font13BlackRegular,
+                      ),
+                      TextSpan(
+                        text: "Sign Up",
+                        style: TextStyles.font15MainBlueSemiBold,
+                      ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ],
           ),
         ),
