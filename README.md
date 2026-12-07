@@ -17,7 +17,7 @@ lib/
 │   └── widgets/         # Reusable core widgets (AppTextButton, AppTextFormField)
 └── features/            # Feature modules
     ├── onboarding/      # Onboarding flow (AppLogoAndName, DoctorImageAndText)
-    ├── login/           # Login screen & widgets (SocialAuthRow, stateful password visibility)
+    ├── login/           # Login screen & widgets (SocialAuthRow, Forgot Password, Terms & Sign Up)
     └── home/            # Home feature module (Data, Logic, UI)
 ```
 
@@ -58,12 +58,15 @@ lib/
    - Doctor image banner (`DoctorImageAndText`) featuring background logo watermark and white gradient overlay (`foregroundDecoration`).
    - Descriptive summary text and primary `AppTextButton` navigating seamlessly to the Login screen via `context.pushNamed(RouteNames.loginScreen)`.
 
-3. **Login Screen & Social Authentication:**
+3. **Login Screen & Authentication Flow:**
    - Welcome header and subtitle.
    - Interactive `AppTextFormField` for Email Address and Password with a stateful visibility toggle (`secure` state switching between `visibility_outlined` and `visibility_off_outlined`).
+   - **"Forget password?"** action link.
    - Primary `AppTextButton` for login.
    - "Or Login with" divider section.
-   - Social Authentication row (`SocialAuthRow`) with circular Google, Facebook, and Apple login buttons.
+   - **Social Authentication Row (`SocialAuthRow`)**: Circular Google, Facebook, and Apple login buttons.
+   - **Terms & Privacy Disclaimer**: `RichText` agreement ("By logging, you agree to our Terms & Conditions and PrivacyPolicy").
+   - **Sign Up Navigation Link**: `RichText` prompt ("Don't have an account? Sign Up").
 
 4. **Core UI System & Theming:**
    - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, and validation.
