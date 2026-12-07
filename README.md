@@ -17,7 +17,7 @@ lib/
 │   └── widgets/         # Reusable core widgets (AppTextButton, AppTextFormField)
 └── features/            # Feature modules
     ├── onboarding/      # Onboarding flow (AppLogoAndName, DoctorImageAndText)
-    ├── login/           # Login screen & widgets (SocialAuthRow, Forgot Password, Terms & Sign Up)
+    ├── login/           # Login screen & widgets (SocialAuthRow, TermsText, SignUpSuggestion)
     └── home/            # Home feature module (Data, Logic, UI)
 ```
 
@@ -65,8 +65,8 @@ lib/
    - Primary `AppTextButton` for login.
    - "Or Login with" divider section.
    - **Social Authentication Row (`SocialAuthRow`)**: Circular Google, Facebook, and Apple login buttons.
-   - **Terms & Privacy Disclaimer**: `RichText` agreement ("By logging, you agree to our Terms & Conditions and PrivacyPolicy").
-   - **Sign Up Navigation Link**: `RichText` prompt ("Don't have an account? Sign Up").
+   - **Terms & Privacy Disclaimer (`TermsText`)**: Dedicated widget displaying agreement ("By logging, you agree to our Terms & Conditions and PrivacyPolicy").
+   - **Sign Up Navigation Link (`SignUpSuggestion`)**: Dedicated widget prompting ("Don't have an account? Sign Up").
 
 4. **Core UI System & Global ThemeData:**
    - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, validation, and custom `cursorColor` (defaulting to `AppColors.mainBlue`).

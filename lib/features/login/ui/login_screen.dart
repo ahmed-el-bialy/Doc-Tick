@@ -2,7 +2,9 @@ import 'package:doc_tick/core/theming/app_spacing.dart';
 import 'package:doc_tick/core/theming/text_styles.dart';
 import 'package:doc_tick/core/widgets/app_text_button.dart';
 import 'package:doc_tick/core/widgets/app_text_form_field.dart';
+import 'package:doc_tick/features/login/ui/widgets/sign_up_suggestion.dart';
 import 'package:doc_tick/features/login/ui/widgets/social_auth_raw.dart';
+import 'package:doc_tick/features/login/ui/widgets/terms_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -114,48 +116,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   SocialAuthRow(),
                   AppSpacing.verticalSpacing(30),
-                  Center(
-                    child: RichText(
-                      textAlign: TextAlign.center,
-                      text: TextSpan(
-                        style: TextStyles.font13LightGreyRegular,
-                        children: [
-                          TextSpan(text: "By logging, you agree to our "),
-                          TextSpan(
-                            text: "Terms & Conditions",
-                            style: TextStyles.font13BlackRegular.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          TextSpan(text: " and"),
-                          TextSpan(
-                            text: " PrivacyPolicy.",
-                            style: TextStyles.font13BlackRegular.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  TermsText(),
                   AppSpacing.verticalSpacing(20),
-                  Center(
-                    child: RichText(
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "Don't have an account? ",
-                            style: TextStyles.font13BlackRegular,
-                          ),
-                          TextSpan(
-                            text: "Sign Up",
-                            style: TextStyles.font15MainBlueSemiBold,
-                          ),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                  SignUpSuggestion(),
                 ],
               ),
             ),
