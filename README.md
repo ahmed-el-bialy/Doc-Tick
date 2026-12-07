@@ -68,7 +68,8 @@ lib/
    - **Terms & Privacy Disclaimer**: `RichText` agreement ("By logging, you agree to our Terms & Conditions and PrivacyPolicy").
    - **Sign Up Navigation Link**: `RichText` prompt ("Don't have an account? Sign Up").
 
-4. **Core UI System & Theming:**
-   - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, and validation.
-   - **`AppTextButton`**: Custom primary button with configurable width, height, border radius, and text styles.
+4. **Core UI System & Global ThemeData:**
+   - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, validation, and custom `cursorColor` (defaulting to `AppColors.mainBlue`).
+   - **`AppTextButton`**: Custom primary button with configurable width, height, responsive `borderRadius` (`.r`), and text styles.
+   - **Global Theme (`main.dart`)**: Configured `ThemeData` with `primaryColor: AppColors.mainBlue`, `dividerColor: AppColors.lightGrey`, and `scaffoldBackgroundColor: Colors.white`.
    - **Design Tokens**: `AppColors` (static const color palette), `TextStyles` (standardized typography getters), and `AppSpacing` (ScreenUtil responsive spacing utilities).
