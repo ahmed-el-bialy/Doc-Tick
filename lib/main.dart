@@ -24,6 +24,7 @@ class DocTick extends StatelessWidget {
         return MaterialApp(
           title: 'Doc-Tick',
           theme: ThemeData(
+            dividerColor: AppColors.lightGrey,
             primaryColor: AppColors.mainBlue,
             scaffoldBackgroundColor: Colors.white,
             useMaterial3: true,

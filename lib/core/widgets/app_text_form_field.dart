@@ -19,6 +19,7 @@ class AppTextFormField extends StatelessWidget {
     this.backgroundColor,
     this.controller,
     this.validator,
+    this.cursorColor,
   });
 
   final EdgeInsetsGeometry? contentPadding;
@@ -32,12 +33,14 @@ class AppTextFormField extends StatelessWidget {
   final bool? isObscureText;
   final Widget? suffixIcon;
   final Color? backgroundColor;
+  final Color? cursorColor;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      cursorColor: cursorColor ?? AppColors.mainBlue,
       controller: controller,
       validator: validator,
       style: inputTextStyle ?? TextStyles.font14DarkBlueRegular,
@@ -47,13 +50,13 @@ class AppTextFormField extends StatelessWidget {
         fillColor: backgroundColor ?? AppColors.offWhite,
         isDense: true,
         contentPadding:
-        contentPadding ??
+            contentPadding ??
             EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
         hintText: hintText,
         hintStyle: hintStyle ?? TextStyles.font13LightGreyRegular,
         suffixIcon: suffixIcon,
         enabledBorder:
-        enabledBorder ??
+            enabledBorder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
               borderSide: BorderSide(
@@ -62,31 +65,22 @@ class AppTextFormField extends StatelessWidget {
               ),
             ),
         errorBorder:
-        errorBorder ??
+            errorBorder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
-              borderSide: BorderSide(
-                color: Colors.red,
-                width: 1.3.w,
-              ),
+              borderSide: BorderSide(color: Colors.red, width: 1.3.w),
             ),
         focusedErrorBorder:
-        focusedErrorBorder ??
+            focusedErrorBorder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
-              borderSide: BorderSide(
-                color: Colors.red,
-                width: 1.3.w,
-              ),
+              borderSide: BorderSide(color: Colors.red, width: 1.3.w),
             ),
         focusedBorder:
-        focusedBorder ??
+            focusedBorder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
-              borderSide: BorderSide(
-                color: AppColors.mainBlue,
-                width: 1.3.w,
-              ),
+              borderSide: BorderSide(color: AppColors.mainBlue, width: 1.3.w),
             ),
       ),
     );
