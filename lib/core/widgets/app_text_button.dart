@@ -1,4 +1,3 @@
-
 import 'package:doc_tick/core/theming/app_colors.dart';
 import 'package:doc_tick/core/theming/text_styles.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,20 +39,20 @@ class AppTextButton extends StatelessWidget {
         ),
         shape: WidgetStateProperty.all(
           RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.circular(borderRadius ?? 16),
+            borderRadius: BorderRadiusGeometry.circular(borderRadius ?? 16.r),
           ),
         ),
         backgroundColor: WidgetStateProperty.all(
           backgroundColor ?? AppColors.mainBlue,
         ),
         fixedSize: WidgetStateProperty.all(
-          Size(buttonWidth?.w ?? double.infinity, buttonHeight?.h ?? 52.h),
+          Size(buttonWidth?.w ?? double.maxFinite, buttonHeight?.h ?? 52.h),
         ),
       ),
       onPressed: onPressed,
       child: Text(
         buttonText,
-        style: textStyle ?? TextStyles.font16White600Weight,
+        style: textStyle ?? TextStyles.font16WhiteSemiBold,
       ),
     );
   }
