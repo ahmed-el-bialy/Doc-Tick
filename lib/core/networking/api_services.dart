@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:doc_tick/core/networking/api_constants.dart';
+import 'package:doc_tick/features/login/data/models/login_request_body.dart';
+import 'package:doc_tick/features/login/data/models/login_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -10,5 +12,5 @@ abstract class ApiServices {
   factory ApiServices(Dio dio, {String baseUrl}) = _ApiServices;
 
   @POST(ApiConstants.login)
-  Future<String> login(@Body() Map<String, dynamic> body);
+  Future<LoginResponse> login(@Body() LoginRequestBody loginRequestBody);
 }
