@@ -1,0 +1,14 @@
+import 'package:dio/dio.dart';
+import 'package:doc_tick/core/networking/api_constants.dart';
+import 'package:retrofit/error_logger.dart';
+import 'package:retrofit/http.dart';
+
+part 'api_services.g.dart';
+
+@RestApi(baseUrl: ApiConstants.baseUrl)
+abstract class ApiServices {
+  factory ApiServices(Dio dio, {String baseUrl}) = _ApiServices;
+
+  @POST(ApiConstants.login)
+  Future<String> login(@Body() Map<String, dynamic> body);
+}
