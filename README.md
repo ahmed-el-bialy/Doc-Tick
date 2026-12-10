@@ -9,15 +9,18 @@ The project follows a clean, feature-first and modular architecture:
 ```text
 lib/
 ├── core/
-│   ├── di/              # Dependency Injection (GetIt)
-│   ├── helpers/         # Helper utilities & extensions (Navigation extensions)
-│   ├── networking/      # API networking configuration (Dio & Retrofit)
+│   ├── di/              # Dependency Injection setup (GetIt service locator)
+│   ├── helpers/         # AppRegex, Validators, Navigation extensions
+│   ├── networking/      # Retrofit API client, DioFactory, ApiResult, Error Handler
 │   ├── routing/         # App routing (AppRouter, RouteNames)
 │   ├── theming/         # App styling (AppColors, AppSpacing, TextStyles, TextWeights)
-│   └── widgets/         # Reusable core widgets (AppTextButton, AppTextFormField)
+│   └── widgets/         # Reusable widgets (AppTextButton, AppTextFormField, PasswordValidations)
 └── features/            # Feature modules
     ├── onboarding/      # Onboarding flow (AppLogoAndName, DoctorImageAndText)
-    ├── login/           # Login screen & widgets (SocialAuthRow, TermsText, SignUpSuggestion)
+    ├── login/           # Login feature module
+    │   ├── data/        # Repositories & Models (LoginRequestBody, LoginResponse)
+    │   ├── logic/       # State Management (LoginCubit, LoginState)
+    │   └── ui/          # Screens & Widgets (EmailAndPassword, SocialAuthRow, TermsText, SignUpSuggestion)
     └── home/            # Home feature module (Data, Logic, UI)
 ```
 
@@ -26,7 +29,7 @@ lib/
 - **State Management:** `flutter_bloc`
 - **Networking:** `dio`, `retrofit`, `pretty_dio_logger`
 - **Dependency Injection:** `get_it`
-- **Data Models & Immutability:** `freezed`, `json_serializable`
+- **Data Models & Code Generation:** `freezed`, `json_serializable`, `json_annotation`
 - **Responsive UI:** `flutter_screenutil`, `flutter_svg`
 - **Localization:** `easy_localization`, `intl`
 - **Native Launch Splash:** `flutter_native_splash`
@@ -58,18 +61,16 @@ lib/
    - Doctor image banner (`DoctorImageAndText`) featuring background logo watermark and white gradient overlay (`foregroundDecoration`).
    - Descriptive summary text and primary `AppTextButton` navigating seamlessly to the Login screen via `context.pushNamed(RouteNames.loginScreen)`.
 
-3. **Login Screen & Authentication Flow:**
-   - Welcome header and subtitle.
-   - Interactive `AppTextFormField` for Email Address and Password with a stateful visibility toggle (`secure` state switching between `visibility_outlined` and `visibility_off_outlined`).
+3. **Complete Login Feature & State Management:**
+   - **Form Validation & State Management:** Powered by `LoginCubit` and `LoginState` with form validation (`validateThenDoLogin()`) connected to `LoginRepo` and Retrofit `ApiServices`.
+   - **Interactive Form (`EmailAndPassword`)**: `AppTextFormField` inputs for Email & Password with `ValueListenableBuilder` listening to `passwordController`.
+   - **Real-Time Password Validation (`PasswordValidations`)**: Live visual feedback indicators verifying password criteria via `AppRegex` (min length, uppercase, lowercase, number, special char).
    - **"Forget password?"** action link.
-   - Primary `AppTextButton` for login.
-   - "Or Login with" divider section.
    - **Social Authentication Row (`SocialAuthRow`)**: Circular Google, Facebook, and Apple login buttons.
    - **Terms & Privacy Disclaimer (`TermsText`)**: Dedicated widget displaying agreement ("By logging, you agree to our Terms & Conditions and PrivacyPolicy").
    - **Sign Up Navigation Link (`SignUpSuggestion`)**: Dedicated widget prompting ("Don't have an account? Sign Up").
 
-4. **Core UI System & Global ThemeData:**
-   - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, validation, and custom `cursorColor` (defaulting to `AppColors.mainBlue`).
-   - **`AppTextButton`**: Custom primary button with configurable width, height, responsive `borderRadius` (`.r`), and text styles.
-   - **Global Theme (`main.dart`)**: Configured `ThemeData` with `primaryColor: AppColors.mainBlue`, `dividerColor: AppColors.lightGrey`, and `scaffoldBackgroundColor: Colors.white`.
-   - **Design Tokens**: `AppColors` (static const color palette), `TextStyles` (standardized typography getters), and `AppSpacing` (ScreenUtil responsive spacing utilities).
+4. **Core Networking & Service Locator (GetIt):**
+   - **Networking Layer**: Configured `DioFactory` with `PrettyDioLogger`, Retrofit `ApiServices`, `ApiResult` freezed union (`Success` / `Failure`), and `ApiErrorHandler`.
+   - **Dependency Injection**: `dependency_injection.dart` registering singletons for `Dio`, `ApiServices`, `LoginRepo`, and `LoginCubit`.
+   - **Design Tokens & Helpers**: `AppColors`, `TextStyles`, `AppSpacing`, `AppRegex`, and `Validators`.
