@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
     super.key,
+    required this.hintText,
     this.contentPadding,
     this.focusedBorder,
     this.enabledBorder,
@@ -13,7 +14,6 @@ class AppTextFormField extends StatelessWidget {
     this.focusedErrorBorder,
     this.inputTextStyle,
     this.hintStyle,
-    required this.hintText,
     this.isObscureText,
     this.suffixIcon,
     this.backgroundColor,
@@ -23,13 +23,13 @@ class AppTextFormField extends StatelessWidget {
   });
 
   final EdgeInsetsGeometry? contentPadding;
+  final String hintText;
   final InputBorder? focusedBorder;
   final InputBorder? enabledBorder;
   final InputBorder? errorBorder;
   final InputBorder? focusedErrorBorder;
   final TextStyle? inputTextStyle;
   final TextStyle? hintStyle;
-  final String hintText;
   final bool? isObscureText;
   final Widget? suffixIcon;
   final Color? backgroundColor;

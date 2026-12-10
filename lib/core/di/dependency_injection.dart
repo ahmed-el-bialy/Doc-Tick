@@ -11,7 +11,7 @@ Future<void> setupGetIt() async {
   // Dio & ApiServices
   Dio dio = DioFactory.getDio();
   getIt.registerLazySingleton<ApiServices>(() => ApiServices(dio));
- // login
+  // login
   getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(apiServices: getIt()));
   getIt.registerLazySingleton<LoginCubit>(() => LoginCubit(loginRepo: getIt()));
 }
