@@ -20,8 +20,8 @@ lib/
     ├── login/           # Login feature module
     │   ├── data/        # Repositories & Models (LoginRequestBody, LoginResponse)
     │   ├── logic/       # State Management (LoginCubit, LoginState)
-    │   └── ui/          # Screens & Widgets (EmailAndPassword, SocialAuthRow, TermsText, SignUpSuggestion)
-    └── home/            # Home feature module (Data, Logic, UI)
+    │   └── ui/          # Screens & Widgets (LoginBlocListener, EmailAndPassword, SocialAuthRow, TermsText, SignUpSuggestion)
+    └── home/            # Home feature module (HomeScreen, Data, Logic, UI)
 ```
 
 ## 🛠️ Tech Stack & Dependencies
@@ -61,16 +61,18 @@ lib/
    - Doctor image banner (`DoctorImageAndText`) featuring background logo watermark and white gradient overlay (`foregroundDecoration`).
    - Descriptive summary text and primary `AppTextButton` navigating seamlessly to the Login screen via `context.pushNamed(RouteNames.loginScreen)`.
 
-3. **Complete Login Feature & State Management:**
+3. **Complete Login Feature & BLoC Listener:**
    - **Form Validation & State Management:** Powered by `LoginCubit` and `LoginState` with form validation (`validateThenDoLogin()`) connected to `LoginRepo` and Retrofit `ApiServices`.
+   - **BLoC State Handling (`LoginBlocListener`)**: Listens to loading (shows dialog), success (navigates to `HomeScreen`), and failure states (shows error dialog).
    - **Interactive Form (`EmailAndPassword`)**: `AppTextFormField` inputs for Email & Password with `ValueListenableBuilder` listening to `passwordController`.
    - **Real-Time Password Validation (`PasswordValidations`)**: Live visual feedback indicators verifying password criteria via `AppRegex` (min length, uppercase, lowercase, number, special char).
    - **"Forget password?"** action link.
    - **Social Authentication Row (`SocialAuthRow`)**: Circular Google, Facebook, and Apple login buttons.
-   - **Terms & Privacy Disclaimer (`TermsText`)**: Dedicated widget displaying agreement ("By logging, you agree to our Terms & Conditions and PrivacyPolicy").
-   - **Sign Up Navigation Link (`SignUpSuggestion`)**: Dedicated widget prompting ("Don't have an account? Sign Up").
+   - **Terms & Privacy Disclaimer (`TermsText`)**: Dedicated widget displaying agreement disclaimer.
+   - **Sign Up Navigation Link (`SignUpSuggestion`)**: Dedicated widget prompting for registration.
 
-4. **Core Networking & Service Locator (GetIt):**
-   - **Networking Layer**: Configured `DioFactory` with `PrettyDioLogger`, Retrofit `ApiServices`, `ApiResult` freezed union (`Success` / `Failure`), and `ApiErrorHandler`.
-   - **Dependency Injection**: `dependency_injection.dart` registering singletons for `Dio`, `ApiServices`, `LoginRepo`, and `LoginCubit`.
-   - **Design Tokens & Helpers**: `AppColors`, `TextStyles`, `AppSpacing`, `AppRegex`, and `Validators`.
+4. **Core UI System & Typography Standardization:**
+   - **Unified `TextStyles`**: Clean, standardized typography getters handling all font size & weight variations with fallback compatibility.
+   - **`AppTextFormField`**: Custom form input with configurable borders, hint text styles, suffix icons, background colors, controllers, validation, and custom `cursorColor`.
+   - **`AppTextButton`**: Custom primary button with configurable width, height, responsive `borderRadius` (`.r`), and text styles.
+   - **Service Locator (GetIt)**: `dependency_injection.dart` registering singletons for `Dio`, `ApiServices`, `LoginRepo`, and `LoginCubit`.

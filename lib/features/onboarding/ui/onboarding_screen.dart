@@ -29,7 +29,7 @@ class OnBoardingScreen extends StatelessWidget {
                   padding: AppSpacing.edgeSymmetric(horizontal: 11),
                   child: Text(
                     "Manage and schedule all of your medical appointments easily with Doc-Tick to get a new experience.",
-                    style: TextStyles.font13BlackRegular,
+                    style: TextStyles.font13GrayRegular.copyWith(color: Colors.black),
                     textAlign: TextAlign.center,
                   ),
                 ),

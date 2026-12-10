@@ -43,7 +43,7 @@ class AppTextFormField extends StatelessWidget {
       cursorColor: cursorColor ?? AppColors.mainBlue,
       controller: controller,
       validator: validator,
-      style: inputTextStyle ?? TextStyles.font14DarkBlueRegular,
+      style: inputTextStyle ?? TextStyles.font13DarkBlueRegular.copyWith(fontSize: 14.sp),
       obscureText: isObscureText ?? false,
       decoration: InputDecoration(
         filled: true,
@@ -53,7 +53,7 @@ class AppTextFormField extends StatelessWidget {
             contentPadding ??
             EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
         hintText: hintText,
-        hintStyle: hintStyle ?? TextStyles.font13LightGreyRegular,
+        hintStyle: hintStyle ?? TextStyles.font14LightGrayRegular.copyWith(fontSize: 13.sp),
         suffixIcon: suffixIcon,
         enabledBorder:
             enabledBorder ??

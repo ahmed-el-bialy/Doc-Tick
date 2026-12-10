@@ -63,8 +63,8 @@ class PasswordValidations extends StatelessWidget {
         Text(
           text,
           style: hasValidated
-              ? TextStyles.font13MainBlueRegular
-              : TextStyles.font13BlackRegular.copyWith(color: AppColors.grey),
+              ? TextStyles.font13BlueRegular
+              : TextStyles.font13GrayRegular,
         ),
       ],
     );

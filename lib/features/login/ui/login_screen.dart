@@ -34,7 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 AppSpacing.verticalSpacing(25),
                 Text(
                   "Welcome Back",
-                  style: TextStyles.font35MainBlueBold.copyWith(
+                  style: TextStyles.font32BlueBold.copyWith(
                     fontSize: 30.sp,
                   ),
                   textAlign: TextAlign.start,
@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 AppSpacing.verticalSpacing(10),
                 Text(
                   "We're excited to have you back, can't wait to see what you've been up to since you last logged in.",
-                  style: TextStyles.font15GreyRegular.copyWith(fontSize: 16.sp),
+                  style: TextStyles.font14GrayRegular.copyWith(fontSize: 16.sp),
                   textAlign: TextAlign.start,
                 ),
 
@@ -55,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   alignment: AlignmentDirectional.centerEnd,
                   child: Text(
                     "Forget password?",
-                    style: TextStyles.font13MainBlueRegular,
+                    style: TextStyles.font13BlueRegular,
                   ),
                 ),
                 AppSpacing.verticalSpacing(30),
@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       padding: AppSpacing.edgeSymmetric(horizontal: 8.0),
                       child: Text(
                         "Or Login with",
-                        style: TextStyles.font14DarkGreyRegular,
+                        style: TextStyles.font14GrayRegular,
                       ),
                     ),
                     Expanded(child: Divider(thickness: 1, indent: 0)),

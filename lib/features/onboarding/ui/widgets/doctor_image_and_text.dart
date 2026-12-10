@@ -1,4 +1,5 @@
 import 'package:doc_tick/core/theming/text_styles.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,7 +33,10 @@ class DoctorImageAndText extends StatelessWidget {
           right: 50,
           child: Text(
             "Best Doctor Appointment App",
-            style: TextStyles.font35MainBlueBold.copyWith(height: 1.4),
+            style: TextStyles.font32BlueBold.copyWith(
+              fontSize: 35.sp,
+              height: 1.4,
+            ),
             textAlign: TextAlign.center,
           ),
         ),
