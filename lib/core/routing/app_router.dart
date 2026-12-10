@@ -18,6 +18,8 @@ class AppRouter {
             child: const LoginScreen(),
           ),
         );
+      case RouteNames.homeScreen:
+        return MaterialPageRoute(builder: (_) => const OnBoardingScreen());
 
       default:
         return MaterialPageRoute(
